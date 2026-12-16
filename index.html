@@ -579,7 +579,7 @@
               <span class="font-bold text-sm md:text-base drop-shadow">農田耕作區 (當前語系區域：<span id="farm-region-label" class="underline text-yellow-200">英文區</span>)</span>
               <span id="farm-mutant-notice" class="hidden bg-purple-700 text-white text-xs px-2 py-0.5 rounded border border-white">特殊變異狀態：田裡長出畸形作物！</span>
             </div>
-            <div id="farm-plots-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            <div id="farm-plots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
           </div>
 
           <!-- Regional Seed Selector -->
@@ -1644,6 +1644,8 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
         { id: 3, crop: null, plantedAt: 0, growSec: 0, mutant: false },
         { id: 4, crop: null, plantedAt: 0, growSec: 0, mutant: false },
         { id: 5, crop: null, plantedAt: 0, growSec: 0, mutant: false }
+        { id: 6, crop: null, plantedAt: 0, growSec: 0, mutant: false },
+        { id: 7, crop: null, plantedAt: 0, growSec: 0, mutant: false }
       ],
       unlockedPets: ['pet_raccoon'],
       learnedWords: [],
@@ -1669,8 +1671,12 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
             ...parsed,
             achievements: { ...defaultState.achievements, ...(parsed.achievements || {}) }
           };
-          if (!Array.isArray(state.plots) || state.plots.length !== 6) {
+                    if (!Array.isArray(state.plots)) {
             state.plots = JSON.parse(JSON.stringify(defaultState.plots));
+          } else {
+            while (state.plots.length < 8) {
+              state.plots.push({ id: state.plots.length, crop: null, plantedAt: 0, growSec: 0, mutant: false });
+            }
           }
           if (!Array.isArray(state.ownedFurniture)) state.ownedFurniture = ['furn_sofa'];
           if (!Array.isArray(state.placedFurniture)) state.placedFurniture = ['furn_sofa'];
@@ -4635,6 +4641,8 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       const bosses = LANGUAGE_BOSSES[state.lang] || LANGUAGE_BOSSES.en;
       const diff = gymState.difficulty;
       gymState.playerHp = 100;
+      gymState.roundTotal = 10;
+      gymState.roundDone = 0;
       gymState.isDualBoss = false;
       gymState.isEnragedSingle = false;
       gymState.boss2Hp = 0;
@@ -4789,7 +4797,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       gymState.currentQ = target;
 
       const langObj = LANGUAGES[state.lang];
-      document.getElementById('gym-q-meta').textContent = `[${langObj.tag}] ${langObj.name} ・ ${state.goal === 'travel' ? '日常旅遊' : '學業／檢定'} ・ 難度：${GYM_DIFF_LABELS[gymState.difficulty]}`;
+      document.getElementById('gym-q-meta').textContent = `[${langObj.tag}] ${langObj.name} ・ 第 ${Math.min((gymState.roundDone || 0) + 1, gymState.roundTotal || 10)} / ${gymState.roundTotal || 10} 題 ・ 難度：${GYM_DIFF_LABELS[gymState.difficulty]}`;
       document.getElementById('gym-question-word').textContent = target.word;
       document.getElementById('gym-question-phonetic').textContent = target.phonetic || '';
 
@@ -4855,18 +4863,13 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
         }
         sfxSuccess();
 
-        const allDefeated = gymState.isDualBoss
-          ? (gymState.bossHp === 0 && gymState.boss2Hp === 0)
-          : (gymState.bossHp === 0);
-
-        if (allDefeated) {
+          gymState.roundDone = (gymState.roundDone || 0) + 1;
+        if (gymState.roundDone >= (gymState.roundTotal || 10)) {
           const reward = gymState.difficulty === 'hard' ? 50 : (gymState.difficulty === 'medium' ? 35 : 20);
-          const victoryTitle = gymState.isDualBoss && boss2
-            ? `擊敗雙 Boss「${boss1.name}」與「${boss2.name}」！`
-            : `擊敗 ${gymState.isEnragedSingle ? '狂暴' : ''}${boss1.name}！`;
-          addCoins(reward, victoryTitle);
+          addCoins(reward, `完成本回合 ${gymState.roundTotal || 10} 題挑戰！`);
           configureGymBossesForDifficulty();
         }
+
         updateGymUI();
         nextGymQuestion();
       } else {
