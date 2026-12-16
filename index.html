@@ -307,6 +307,10 @@
 
       <div class="pt-2 text-center">
         <button onclick="confirmEntrance()" class="pixel-btn pixel-btn-red text-base md:text-lg px-8 py-3 w-full sm:w-auto">
+                <div class="bg-[#fffdf5] border-4 border-[#855434] p-3 rounded flex flex-col sm:flex-row items-center gap-2">
+        <input id="entrance-custom-name" type="text" maxlength="12" placeholder="自訂主角名字（留空則用預設角色名）" class="flex-1 w-full bg-white border-2 border-[#3b2314] px-2 py-1.5 text-sm font-bold text-[#3b2314]" />
+        <button type="button" onclick="rollRandomPlayerName()" class="pixel-btn text-xs whitespace-nowrap">🎲 隨機取名</button>
+      </div>
           推開大門進入語言小鎮！
         </button>
       </div>
@@ -1618,6 +1622,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       lang: 'en',
       species: 'human',
       variant: 'boy',
+      customName:'',
       hasDogHat: false,
       equipDogHat: false,
       coins: 120,
@@ -4100,7 +4105,17 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       document.getElementById(mapId).classList.replace('border-[#855434]', 'border-amber-600');
     }
 
+        const RANDOM_NAMES = ['½の羽月⊹꙳', '龜山杜子騰', '起司蛋餅', 'AI都沒我聰明', '奶蛋守護者', '沒中狀元不改名', '我的名字七個字', '₊˚♪語言練習生⸝⸝ଓ'];
+    function rollRandomPlayerName() {
+      const pick = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+      const input = document.getElementById('entrance-custom-name');
+      if (input) input.value = pick;
+      sfxClick();
+    }
+    
     function confirmEntrance() {
+      const nameInput = document.getElementById('entrance-custom-name');
+      state.customName = nameInput ? nameInput.value.trim() : '';
       sfxSuccess();
       document.getElementById('entrance-modal').classList.add('hidden');
       saveGameState();
@@ -4140,8 +4155,9 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       renderProtagonistToCanvas(document.getElementById('dialog-portrait-canvas'), state.species, state.variant, state.equipDogHat);
       renderProtagonistToCanvas(document.getElementById('gym-player-canvas'), state.species, state.variant, state.equipDogHat);
 
-      document.getElementById('hud-char-name').textContent = meta.title;
-      document.getElementById('gym-player-label').textContent = meta.title;
+      const displayName = (state.customName || '').trim() || meta.title;
+      document.getElementById('hud-char-name').textContent = displayName;
+      document.getElementById('gym-player-label').textContent = displayName;
       document.getElementById('gym-player-skill-tag').textContent = `攻擊演出：${meta.attack}`;
       document.getElementById('hud-level').textContent = state.level;
       document.getElementById('hud-coins').textContent = state.coins;
