@@ -521,7 +521,7 @@
         </div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between mb-1">
-            <span id="dialog-speaker" class="text-xs md:text-sm font-bold text-amber-300">【小鎮嚮導】</span>
+            <span id="dialog-speaker" class="text-xs md:text-sm font-bold text-amber-300">【小鎮嚮導：小佑】</span>
             <span class="text-[11px] text-sky-300">點擊建築物前往 ▼</span>
           </div>
           <p id="dialog-text" class="text-xs md:text-sm leading-relaxed text-white">
@@ -1059,7 +1059,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
   </div>
 
   <!-- ================= PIXEL TOAST NOTIFICATION ================= -->
-  <div id="pixel-toast" class="fixed bottom-5 right-5 z-50 hidden pixel-dialog-box px-4 py-2.5 rounded text-xs md:text-sm font-bold text-amber-300 shadow-xl max-w-sm">
+  <div id="pixel-toast" class="fixed top-16 left-1/2 -translate-x-1/2 pointer-events-none z-50 hidden pixel-dialog-box px-4 py-2.5 rounded text-xs md:text-sm font-bold text-amber-300 shadow-xl max-w-sm">
     訊息通知
   </div>
 
@@ -1593,6 +1593,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       { id: 'pet_dachshund', name: '臘腸狗', sprite: 'pet_dachshund', rarity: 'legend', rarityLabel: '傳說', desc: '短腿長身體的棕色可愛臘腸犬。' },
       { id: 'pet_blackpig', name: '黑豬', sprite: 'pet_blackpig', rarity: 'legend', rarityLabel: '傳說', desc: '身邊跟著一顆松露／橡果的福氣黑豬。' },
       { id: 'pet_006', name: '奶蛋', sprite: 'pet_006', rarity: 'secret', rarityLabel: '隱藏稀有超萌物', desc: '網路爆紅的奶家族人氣角色「奶蛋」！圓潤光溜溜的奶黃色蛋身配上呆萌小臉，只有超級幸運兒才能孵化出來！' }
+      { id: 'npc_xiaoyou', name: '小右', sprite: 'npc_xiaoyou', rarity: 'guide', rarityLabel: '小鎮嚮導', desc: '穿著奶蛋衣服的粉紅小豬「小右」！每天熱情地站在小鎮門口迎接每位旅人。' }
     ];
 
     const CABIN_FURNITURE_ITEMS = [
@@ -3729,6 +3730,30 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
         ],
         pal: { K: '#27272a', P: '#f472b6' }
       },
+            npc_xiaoyou: {
+        palette: {
+          o: '#3b2314', p: '#ff9ebb', d: '#e06b8d', n: '#ffb7cc',
+          k: '#1a0f08', r: '#ff6b81', y: '#fff3b0', c: '#ffe066', w: '#ffffff'
+        },
+        grid: [
+          '................',
+          '...oo......oo...',
+          '..oppo....oppo..',
+          '..opdoooooodpo..',
+          '..ooppppppppoo..',
+          '..oppppppppppo..',
+          '..opkppppppkpo..',
+          '..oprppnnpppro..',
+          '...oppnkknppo...',
+          '...oooyyyyooo...',
+          '..ooyyyyyyyyoo..',
+          '..oyywykkwyyyo..',
+          '..oyycyyyycyyo..',
+          '..ooyyccccyyoo..',
+          '...ooopooopoo...',
+          '................'
+        ]
+      },
       pet_006: {
         grid: [
           "................",
@@ -4163,7 +4188,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
 
       renderProtagonistToCanvas(document.getElementById('hud-avatar-canvas'), state.species, state.variant, state.equipDogHat);
       renderProtagonistToCanvas(document.getElementById('town-hero-canvas'), state.species, state.variant, state.equipDogHat);
-      renderProtagonistToCanvas(document.getElementById('dialog-portrait-canvas'), state.species, state.variant, state.equipDogHat);
+      renderSpriteByKey(document.getElementById('dialog-portrait-canvas'), 'npc_xiaoyou');
       renderProtagonistToCanvas(document.getElementById('gym-player-canvas'), state.species, state.variant, state.equipDogHat);
 
       const displayName = (state.customName || '').trim() || meta.title;
@@ -5177,8 +5202,8 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
 
       if (tab === 'pets') {
         grid.innerHTML = PET_CATALOG.map((pet, idx) => {
-          const unlocked = state.unlockedPets.includes(pet.id);
-          const badgeClass = { rare: 'rarity-rare', super: 'rarity-super', legend: 'rarity-legend', secret: 'rarity-secret' }[pet.rarity];
+          const unlocked = pet.id === 'npc_xiaoyou' || state.unlockedPets.includes(pet.id);
+          const badgeClass = { rare: 'rarity-rare', super: 'rarity-super', legend: 'rarity-legend', secret: 'rarity-secret', guide: 'bg-pink-200 text-pink-900 border border-pink-400' }[pet.rarity];
           return `
             <div class="p-3 rounded-lg border-4 ${unlocked ? 'bg-[#fffdf5] border-[#5c3821]' : 'bg-stone-200 border-stone-400 opacity-80'} flex flex-col items-center text-center">
               <span class="${badgeClass} text-[11px] font-bold px-2.5 py-0.5 rounded mb-2">${pet.rarityLabel}</span>
@@ -5192,7 +5217,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
           `;
         }).join('');
         PET_CATALOG.forEach((pet, idx) => {
-          if (state.unlockedPets.includes(pet.id)) {
+          if (pet.id === 'npc_xiaoyou' || state.unlockedPets.includes(pet.id)) {
             renderSpriteByKey(document.getElementById(`mus-pet-c-${idx}`), pet.sprite);
           }
         });
