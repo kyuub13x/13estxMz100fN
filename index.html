@@ -4138,10 +4138,9 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       renderProtagonistToCanvas(document.getElementById('dialog-portrait-canvas'), state.species, state.variant, state.equipDogHat);
       renderProtagonistToCanvas(document.getElementById('gym-player-canvas'), state.species, state.variant, state.equipDogHat);
 
-      document.getElementById('hud-char-name').textContent = `${meta.title} (${meta.attack})`;
+      document.getElementById('hud-char-name').textContent = meta.title;
       document.getElementById('gym-player-label').textContent = meta.title;
       document.getElementById('gym-player-skill-tag').textContent = `攻擊演出：${meta.attack}`;
-
       document.getElementById('hud-level').textContent = state.level;
       document.getElementById('hud-coins').textContent = state.coins;
       document.getElementById('hud-login-days').textContent = new Set(state.checkInDates).size;
