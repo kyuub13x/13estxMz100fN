@@ -260,7 +260,7 @@
           16-BIT RETRO LANGUAGE RPG
         </div>
         <h1 class="text-2xl md:text-3xl font-bold text-[#3b2314] tracking-wider">語言星露小鎮：冒險啟程</h1>
-        <p class="text-xs md:text-sm text-[#6e472b] mt-1">請先選擇學習導向、挑戰語言與初始主角夥伴（待補語系可於設定題庫槽隨時擴充）</p>
+        <p class="text-xs md:text-sm text-[#6e472b] mt-1">請先選擇學習導向、挑戰語言與初始主角夥伴（各語系詞彙量可於設定題庫槽隨時自訂擴充、或是等待作者更新！）</p>
       </div>
 
       <!-- Step 1: Learning Focus -->
@@ -278,7 +278,7 @@
 
       <!-- Step 2: Language Selection -->
       <div class="space-y-2">
-        <label class="block text-sm font-bold text-[#3b2314]">[2] 選擇學習語言（英／日／韓已實裝，其餘語系可於題庫資料槽自行補題）：</label>
+        <label class="block text-sm font-bold text-[#3b2314]">[2] 選擇學習語言（題庫資料槽可自行補題！）：</label>
         <div id="entrance-lang-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
       </div>
 
@@ -296,11 +296,11 @@
           </button>
           <button onclick="selectEntranceChar('shiba', 'brown')" id="ent-char-shiba" class="ent-char-btn bg-[#fffdf5] border-4 border-[#855434] p-2 rounded flex flex-col items-center cursor-pointer">
             <canvas id="preview-ent-shiba" width="48" height="48" class="w-12 h-12 pixelated"></canvas>
-            <span class="text-xs font-bold mt-1">柴犬 </span>
+            <span class="text-xs font-bold mt-1">狗狗 </span>
           </button>
           <button onclick="selectEntranceChar('cat', 'brown')" id="ent-char-cat" class="ent-char-btn bg-[#fffdf5] border-4 border-[#855434] p-2 rounded flex flex-col items-center cursor-pointer">
             <canvas id="preview-ent-cat" width="48" height="48" class="w-12 h-12 pixelated"></canvas>
-            <span class="text-xs font-bold mt-1">貓咪 </span>
+            <span class="text-xs font-bold mt-1">貓貓 </span>
           </button>
         </div>
       </div>
@@ -456,7 +456,7 @@
               <canvas id="hub-icon-house" width="64" height="64" class="w-16 h-16 md:w-20 md:h-20 pixelated"></canvas>
               <canvas id="hub-icon-barn" width="64" height="64" class="w-14 h-14 md:w-16 md:h-16 pixelated"></canvas>
             </div>
-            <h3 class="font-bold text-base md:text-lg text-[#3b2314]">我的家 ＆ 農場</h3>
+            <h3 class="font-bold text-base md:text-lg text-[#3b2314]">我的家 ＆ 農場（My home & farm）</h3>
             <p class="text-xs text-[#6e472b]">進入農場耕作抽寵物・佈置小屋家具</p>
           </div>
 
@@ -4115,14 +4115,14 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
 
     function getCharacterDisplayMeta() {
       const map = {
-        'human_boy': { title: '小男孩', attack: '丟字典', projSprite: 'proj_book' },
-        'human_girl': { title: '小女孩', attack: '丟字典', projSprite: 'proj_book' },
-        'cat_white': { title: '白貓', attack: '貓爪', projSprite: 'proj_claw' },
-        'cat_brown': { title: '棕貓', attack: '貓爪', projSprite: 'proj_claw' },
-        'cat_black': { title: '黑貓', attack: '貓爪', projSprite: 'proj_claw' },
-        'shiba_white': { title: '白柴犬', attack: '搞破壞、大叫', projSprite: 'proj_bark' },
-        'shiba_brown': { title: '棕柴犬', attack: '搞破壞、大叫', projSprite: 'proj_bark' },
-        'shiba_black': { title: '黑柴犬', attack: '搞破壞、大叫', projSprite: 'proj_bark' },
+        'human_boy': { title: '小舜', attack: '丟字典', projSprite: 'proj_book' },
+        'human_girl': { title: '小苡', attack: '丟字典', projSprite: 'proj_book' },
+        'cat_white': { title: 'Artemis', attack: '貓爪', projSprite: 'proj_claw' },
+        'cat_brown': { title: '夾', attack: '貓爪', projSprite: 'proj_claw' },
+        'cat_black': { title: 'luna', attack: '貓爪', projSprite: 'proj_claw' },
+        'shiba_white': { title: 'Shiro', attack: '搞破壞、大叫', projSprite: 'proj_bark' },
+        'shiba_brown': { title: 'Kinako', attack: '搞破壞、大叫', projSprite: 'proj_bark' },
+        'shiba_black': { title: 'Kuro', attack: '搞破壞、大叫', projSprite: 'proj_bark' },
         'slime_green': { title: '胖胖一號', attack: '咬', projSprite: 'proj_bite' },
         'slime_pink': { title: '胖胖二號', attack: '咬', projSprite: 'proj_bite' },
         'slime_blue': { title: '胖胖三號', attack: '咬', projSprite: 'proj_bite' }
@@ -4174,14 +4174,14 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
 
     function renderCharacterModal() {
       const options = [
-        { sp: 'human', vr: 'boy', label: '小男孩', atk: '丟字典' },
-        { sp: 'human', vr: 'girl', label: '小女孩', atk: '丟字典' },
-        { sp: 'cat', vr: 'white', label: '白貓', atk: '貓爪' },
-        { sp: 'cat', vr: 'brown', label: '棕貓', atk: '貓爪' },
-        { sp: 'cat', vr: 'black', label: '黑貓', atk: '貓爪' },
-        { sp: 'shiba', vr: 'white', label: '白柴犬', atk: '搞破壞、大叫' },
-        { sp: 'shiba', vr: 'brown', label: '棕柴犬', atk: '搞破壞、大叫' },
-        { sp: 'shiba', vr: 'black', label: '黑柴犬', atk: '搞破壞、大叫' },
+        { sp: 'human', vr: 'boy', label: '小舜', atk: '丟字典' },
+        { sp: 'human', vr: 'girl', label: '小苡', atk: '丟字典' },
+        { sp: 'cat', vr: 'white', label: 'Artemis', atk: '貓爪' },
+        { sp: 'cat', vr: 'brown', label: '夾', atk: '貓爪' },
+        { sp: 'cat', vr: 'black', label: 'Luna', atk: '貓爪' },
+        { sp: 'shiba', vr: 'white', label: 'Shiro', atk: '搞破壞、大叫' },
+        { sp: 'shiba', vr: 'brown', label: 'Kinako', atk: '搞破壞、大叫' },
+        { sp: 'shiba', vr: 'black', label: 'Kuro', atk: '搞破壞、大叫' },
         { sp: 'slime', vr: 'green', label: '胖胖一號', atk: '咬' },
         { sp: 'slime', vr: 'pink', label: '胖胖二號', atk: '咬' },
         { sp: 'slime', vr: 'blue', label: '胖胖三號', atk: '咬' }
