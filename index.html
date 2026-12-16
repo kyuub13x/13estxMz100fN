@@ -1334,6 +1334,8 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
           rows = text.split(/\r?\n/).filter(r => r.trim()).map(parseCsvLine);
         }
         const count = applyRemoteRowsToOfficialSlots(rows);
+        if (typeof initEntranceModal === 'function') initEntranceModal();
+        if (typeof updateHUD === 'function') updateHUD();
         if (showFeedback) {
           if (count > 0) {
             sfxSuccess();
@@ -4060,7 +4062,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       const langGrid = document.getElementById('entrance-lang-grid');
       langGrid.innerHTML = Object.values(LANGUAGES).map(l => {
         const count = getSlotCount(l.code);
-        const statusText = count > 0 ? `${count}題` : '待補';
+        const statusText = count > 0 ? `${count}題` : '等待下次更新！';
         return `
           <button onclick="selectEntranceLang('${l.code}')" id="ent-lang-${l.code}" class="ent-lang-btn pixel-btn text-xs py-2 flex-col gap-0.5 ${l.code === state.lang ? 'ring-4 ring-[#1a0f08] bg-amber-300' : ''}">
             <span>[${l.tag}] ${l.name}</span>
@@ -4144,7 +4146,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       document.getElementById('hud-level').textContent = state.level;
       document.getElementById('hud-coins').textContent = state.coins;
       document.getElementById('hud-login-days').textContent = new Set(state.checkInDates).size;
-      document.getElementById('hud-lang-badge').textContent = `[${langObj.tag}] ${langObj.name}${count === 0 ? ' (待補)' : ''}`;
+      document.getElementById('hud-lang-badge').textContent = `[${langObj.tag}] ${langObj.name}${count === 0 ? ' (等待下次更新！)' : ''}`;
       document.getElementById('hud-goal-badge').textContent = state.goal === 'travel' ? '日常旅遊' : '學業／檢定';
 
       const todayChecked = state.checkInDates.includes(getTodayDateStr());
@@ -4166,7 +4168,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
       if (!sel) return;
       sel.innerHTML = Object.values(LANGUAGES).map(l => {
         const c = getSlotCount(l.code);
-        return `<option value="${l.code}">[${l.tag}] ${l.name} (${c > 0 ? c + '題' : '待補'})</option>`;
+        return `<option value="${l.code}">[${l.tag}] ${l.name} (${c > 0 ? c + '題' : '等待下次更新！'})</option>`;
       }).join('');
     }
 
@@ -5208,7 +5210,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
         const c = getSlotCount(l.code);
         return `
           <button onclick="renderLibrary('${l.code}')" class="pixel-btn text-xs ${l.code === langCode ? 'bg-amber-300 ring-2 ring-white' : ''}">
-            [${l.tag}] ${l.name} (${c > 0 ? c : '待補'})
+            [${l.tag}] ${l.name} (${c > 0 ? c : '等待下次更新！'})
           </button>
         `;
       }).join('');
@@ -5310,7 +5312,7 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
           <div onclick="document.getElementById('slot-add-lang').value='${l.code}'" class="p-2 rounded border-2 ${total > 0 ? 'bg-emerald-50 border-emerald-700' : 'bg-[#fffdf5] border-amber-700'} cursor-pointer hover:brightness-105">
             <div class="font-bold text-[#1a0f08]">[${l.tag}] ${l.name}</div>
             <div class="text-[11px] ${total > 0 ? 'text-emerald-800' : 'text-red-700 font-bold'}">
-              ${total > 0 ? `旅遊 ${tCount} / 檢定 ${eCount}` : '狀態：待補'}
+              ${total > 0 ? `旅遊 ${tCount} / 檢定 ${eCount}` : '狀態：等待下次更新！'}
             </div>
           </div>
         `;
