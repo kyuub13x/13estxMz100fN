@@ -4887,12 +4887,22 @@ de,travel,Flughafen,/ˈfluːkhaːfn̩/,機場' class="w-full p-2 border-2 border
         }
         sfxSuccess();
 
-          gymState.roundDone = (gymState.roundDone || 0) + 1;
+        gymState.roundDone = (gymState.roundDone || 0) + 1;
+        const allDefeated = gymState.isDualBoss
+          ? (gymState.bossHp === 0 && gymState.boss2Hp === 0)
+          : (gymState.bossHp === 0);
+        if (allDefeated) {
+          showToast('Boss 倒下了⋯⋯但他又站起來了！繼續挑戰！');
+          gymState.bossHp = gymState.bossMaxHp;
+          if (gymState.isDualBoss) gymState.boss2Hp = gymState.boss2MaxHp;
+        }
+
         if (gymState.roundDone >= (gymState.roundTotal || 10)) {
           const reward = gymState.difficulty === 'hard' ? 50 : (gymState.difficulty === 'medium' ? 35 : 20);
           addCoins(reward, `完成本回合 ${gymState.roundTotal || 10} 題挑戰！`);
           configureGymBossesForDifficulty();
         }
+
 
         updateGymUI();
         nextGymQuestion();
